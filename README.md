@@ -25,11 +25,26 @@ GitGauge is a premium Google Chrome extension designed for developers, recruiter
 ### Option 2: Developer Installation (Manual)
 1. Clone this repository:
    ```bash
-   git clone https://github.com/yourusername/gitgauge.git
+   git clone https://github.com/Davey2Waveyy/gitgauge.git
    ```
 2. Open Google Chrome and navigate to `chrome://extensions/`.
 3. Enable **Developer mode** in the top right corner.
-4. Click **Load unpacked** and select the `GitGauge v1` folder.
+4. Click **Load unpacked** and select the cloned `gitgauge` folder.
+
+## 🛂 Permissions
+
+GitGauge requests the minimum permissions needed to do its job:
+
+| Permission | Reason |
+| --- | --- |
+| `activeTab` | Read the current tab's URL when you click the toolbar icon. |
+| `scripting` | Inject the floating overlay when you right-click a GitHub link. |
+| `tabs` | Detect GitHub pages and open repos in a new tab. |
+| `contextMenus` | Add the "Scan with GitGauge" right-click menu. |
+| `storage` | Remember locally that you finished the onboarding tour. |
+| Host access to `github.com` and `api.github.com` | Read public repo stats. No other origins are touched. |
+
+See [PRIVACY.md](./PRIVACY.md) for the full privacy policy.
 
 ## 🔒 Privacy & Security
 
@@ -44,20 +59,6 @@ If GitGauge has helped you spot a fake repo or saved you time, consider supporti
 
 *   [Buy me a coffee](https://buymeacoffee.com/gitguage)
 *   [Connect on LinkedIn](https://www.linkedin.com/in/david-cilliers/)
-
-## What's next?
-
-To get this code online so everyone can see it:
-
-1. Go to [GitHub](https://github.com) and create a **New Repository** (for example `gitgauge-extension`). Leave it empty—do not add a README, `.gitignore`, or license from the template options.
-2. GitHub will show **Quick setup**. Find **…or push an existing repository from the command line**.
-3. Copy those commands, open a terminal in your GitGauge v1 folder, and run them. They will look something like:
-
-```bash
-git remote add origin https://github.com/your-username/gitgauge-extension.git
-git branch -M main
-git push -u origin main
-```
 
 ## 📄 License
 
