@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GitGauge – Icon Generator</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; background: #0d1117; color: #e6edf3;
+           display: flex; flex-direction: column; align-items: center; justify-content: center;
+           min-height: 100vh; gap: 16px; margin: 0; }
+    p    { color: #8b949e; font-size: 14px; }
+    canvas { border: 1px solid #30363d; border-radius: 4px; }
+    .row { display: flex; gap: 16px; align-items: flex-end; }
+    h2   { color: #58a6ff; margin: 0; }
+    .done { color: #3fb950; font-size: 16px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h2>GitGauge Icon Generator</h2>
+  <p>Open this file in Chrome. Icons will download automatically.</p>
+  <div class="row" id="previews"></div>
+  <p id="status">Generating…</p>
+
+<script>
+function drawIcon(size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const cx = size / 2, cy = size / 2;
+
+  // Outer background circle
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.48, 0, Math.PI * 2);
+  ctx.fillStyle = '#0d1117';
+  ctx.fill();
+
+  const arcR  = size * 0.34;
+  const lw    = Math.max(1.5, size * 0.10);
+  // 270° gauge: starts at 225° (lower-left), sweeps clockwise to 315° (-45°)
+  const s225  = (225 * Math.PI) / 180;
+  const e315  = (-45  * Math.PI) / 180;
+
+  // Background arc track
+  ctx.beginPath();
+  ctx.arc(cx, cy, arcR, s225, e315, false); // false = CW in canvas
+  ctx.strokeStyle = '#1c2128';
+  ctx.lineWidth = lw + 2;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // Score fill (score 3.8 → 70% of 270° = 189°)
+  const sweepRad = ((3.8 - 1) / 4) * 270 * (Math.PI / 180);
+  const scoreEnd = s225 - sweepRad; // clockwise = decreasing angle in canvas
+
+  const grad = ctx.createLinearGradient(0, size * 0.9, size, size * 0.1);
+  grad.addColorStop(0.00, '#f85149');
+  grad.addColorStop(0.35, '#e3b341');
+  grad.addColorStop(0.65, '#57c28a');
+  grad.addColorStop(1.00, '#3fb950');
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, arcR, s225, scoreEnd, false);
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // Center dot
+  ctx.beginPath();
+  ctx.arc(cx, cy, Math.max(1.5, size * 0.07), 0, Math.PI * 2);
+  ctx.fillStyle = '#58a6ff';
+  ctx.fill();
+
+  // "GG" text on medium/large icons
+  if (size >= 48) {
+    const fs = Math.round(size * 0.19);
+    ctx.font = `700 ${fs}px -apple-system, BlinkMacSystemFont, sans-serif`;
+    ctx.fillStyle = 'rgba(88,166,255,0.80)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('GG', cx, cy);
+  }
+
+  return canvas;
+}
+
+window.addEventListener('load', () => {
+  const previews = document.getElementById('previews');
+  const sizes = [128, 48, 16];
+
+  sizes.forEach(size => {
+    const canvas = drawIcon(size);
+    canvas.title = `${size}×${size}`;
+    canvas.style.imageRendering = 'pixelated';
+    previews.appendChild(canvas);
+
+    // Download
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = `icon${size}.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+
+  document.getElementById('status').textContent =
+    '✓ Done! Move icon16.png, icon48.png, icon128.png into this icons/ folder, then delete this HTML file.';
+  document.getElementById('status').className = 'done';
+});
+</script>
+</body>
+</html>

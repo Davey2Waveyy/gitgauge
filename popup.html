@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitGauge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Onboarding view ─────────────────────────────────────────── -->
+  <div id="onboarding-view" style="display:none">
+    <div id="onboarding-slider" class="onboarding-slider">
+      
+      <!-- Slide 1 -->
+      <div class="onboarding-card">
+        <div class="onboarding-content">
+          <div class="slide-icon-container">
+            <svg class="slide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+            </svg>
+          </div>
+          <h2 class="slide-title">GitGauge</h2>
+          <p class="slide-text">Instantly analyze GitHub repositories to identify authentic projects and filter out the noise.</p>
+        </div>
+        <button class="slide-btn next-btn">Continue</button>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="onboarding-card">
+        <div class="onboarding-content">
+          <div class="slide-icon-container">
+            <svg class="slide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
+            </svg>
+          </div>
+          <h2 class="slide-title">Authenticity at a Glance</h2>
+          <p class="slide-text">We process fork, watcher, and issue ratios to deliver a comprehensive authenticity score, giving you confidence in the code.</p>
+        </div>
+        <button class="slide-btn next-btn">Continue</button>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="onboarding-card">
+        <div class="onboarding-content">
+          <div class="slide-icon-container">
+            <svg class="slide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+            </svg>
+          </div>
+          <h2 class="slide-title">Instant Analysis</h2>
+          <p class="slide-text">Get repository overviews instantly. Right-click any GitHub link on the web to scan it without even opening the page.</p>
+        </div>
+        <button class="slide-btn done-btn">Start Using GitGauge</button>
+      </div>
+
+    </div>
+    
+    <div class="onboarding-dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+  <!-- ── Loading state (Skeleton) ────────────────────────────────── -->
+  <div id="loading" class="state-screen">
+    <div class="skeleton-header">
+      <div class="skeleton-logo"></div>
+      <div class="skeleton-title"></div>
+    </div>
+    <div class="skeleton-pills">
+      <div class="skeleton-pill"></div>
+      <div class="skeleton-pill"></div>
+      <div class="skeleton-pill"></div>
+    </div>
+    <div class="skeleton-gauge"></div>
+    <div class="skeleton-overview">
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line short"></div>
+    </div>
+  </div>
+
+  <!-- ── Not on GitHub ───────────────────────────────────────────── -->
+  <div id="not-github" class="state-screen" style="display:none">
+    <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M9 9h.01M15 9h.01M9.5 14.5s.9 1.5 2.5 1.5 2.5-1.5 2.5-1.5" stroke-linecap="round"/>
+    </svg>
+    <p class="state-text">Navigate to a <strong>GitHub repository</strong> to use GitGauge.</p>
+  </div>
+
+  <!-- ── Not a repo page ─────────────────────────────────────────── -->
+  <div id="not-repo" class="state-screen" style="display:none">
+    <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M9 9h6M9 13h4" stroke-linecap="round"/>
+    </svg>
+    <p class="state-text">Open a specific <strong>repo page</strong> (not a profile or org page).</p>
+  </div>
+
+  <!-- ── Main repo view ──────────────────────────────────────────── -->
+  <div id="repo-view" style="display:none">
+
+    <!-- Header -->
+    <header class="repo-header">
+      <div class="logo-row">
+        <svg class="logo-icon" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="#58a6ff" stroke-width="1.5"/>
+          <path d="M4 13.5 A7 7 0 1 1 16 13.5" stroke="#58a6ff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <circle cx="10" cy="10" r="2" fill="#58a6ff"/>
+        </svg>
+        <span class="logo-text">GitGauge</span>
+      </div>
+      <div class="repo-name-row">
+        <span class="owner-name" id="owner-name"></span>
+        <span class="slash">/</span>
+        <span class="repo-name" id="repo-name"></span>
+      </div>
+      <p class="repo-desc" id="repo-description"></p>
+      <div class="topics-row" id="topics"></div>
+    </header>
+
+    <!-- Stats pills -->
+    <div class="stats-row">
+      <div class="stat-pill">
+        <svg viewBox="0 0 16 16" class="stat-icon star-icon" fill="currentColor">
+          <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>
+        </svg>
+        <span id="stat-stars">—</span>
+      </div>
+      <div class="stat-pill">
+        <svg viewBox="0 0 16 16" class="stat-icon fork-icon" fill="currentColor">
+          <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/>
+        </svg>
+        <span id="stat-forks">—</span>
+      </div>
+      <div class="stat-pill" id="stat-watchers-wrap">
+        <svg viewBox="0 0 16 16" class="stat-icon watch-icon" fill="currentColor">
+          <path d="M8 2c1.981 0 3.671.992 4.933 2.078 1.27 1.091 2.187 2.345 2.637 3.023a1.62 1.62 0 0 1 0 1.798c-.45.678-1.367 1.932-2.637 3.023C11.67 13.008 9.981 14 8 14c-1.981 0-3.671-.992-4.933-2.078C1.797 10.83.88 9.576.43 8.898a1.62 1.62 0 0 1 0-1.798c.45-.677 1.367-1.931 2.637-3.022C4.33 2.992 6.019 2 8 2ZM1.679 7.932a.12.12 0 0 0 0 .136c.411.622 1.241 1.75 2.366 2.717C5.176 11.758 6.527 12.5 8 12.5c1.473 0 2.825-.742 3.955-1.715 1.124-.967 1.954-2.096 2.366-2.717a.12.12 0 0 0 0-.136c-.412-.621-1.242-1.75-2.366-2.717C10.824 4.242 9.473 3.5 8 3.5c-1.473 0-2.825.742-3.955 1.715-1.124.967-1.954 2.096-2.366 2.717ZM8 10a2 2 0 1 1-.001-3.999A2 2 0 0 1 8 10Z"/>
+        </svg>
+        <span id="stat-watchers">—</span>
+      </div>
+      <div class="stat-pill">
+        <svg viewBox="0 0 16 16" class="stat-icon issue-icon" fill="currentColor">
+          <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/>
+        </svg>
+        <span id="stat-issues">—</span>
+      </div>
+    </div>
+
+    <!-- Repository Overview -->
+    <section class="overview-section" id="dw-section">
+      <div class="overview-header">
+        <svg class="overview-logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+        </svg>
+        <span class="overview-label">Repository Overview</span>
+      </div>
+      <!-- Loading Placeholder -->
+      <div id="dw-loading" class="overview-loading">
+        <div class="spinner-sm"></div>
+        <span>Generating summary…</span>
+      </div>
+      <!-- Content -->
+      <div id="dw-content" class="overview-content" style="display:none">
+        <p id="dw-summary" class="overview-summary"></p>
+      </div>
+      <!-- Error -->
+      <div id="dw-error" class="overview-error" style="display:none">
+        <span>Overview unavailable.</span>
+      </div>
+    </section>
+
+    <!-- Score section -->
+    <section class="score-section" id="score-section">
+      <div class="score-title">Authenticity Score</div>
+
+      <!-- SVG Gauge: 270° speedometer, cx=100 cy=85 r=70 -->
+      <div class="gauge-wrap">
+        <svg class="gauge-svg" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#f85149"/>
+              <stop offset="33%"  stop-color="#e3b341"/>
+              <stop offset="60%"  stop-color="#d29922"/>
+              <stop offset="80%"  stop-color="#57c28a"/>
+              <stop offset="100%" stop-color="#3fb950"/>
+            </linearGradient>
+          </defs>
+          <!-- Background arc -->
+          <path id="gauge-bg"   class="gauge-bg-arc"   d="M 50.50 134.50 A 70 70 0 1 1 149.50 134.50"/>
+          <!-- Score arc (filled) -->
+          <path id="gauge-fill" class="gauge-fill-arc" d="M 50.50 134.50 A 70 70 0 0 1 50.50 134.50"/>
+          <!-- Center text -->
+          <text id="score-number"     x="100" y="95"  class="gauge-score-num">—</text>
+          <text id="score-label-text" x="100" y="114" class="gauge-score-lbl">—</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Metric bars -->
+    <section class="metrics-section">
+      <div id="fork-metric"    class="metric-row-wrap"></div>
+      <div id="watcher-metric" class="metric-row-wrap"></div>
+      <div id="issue-metric"   class="metric-row-wrap"></div>
+    </section>
+
+    <!-- Actions -->
+    <footer class="actions-footer">
+      <button id="github-btn" class="btn-secondary" style="width: 100%;">
+        <svg viewBox="0 0 16 16" fill="currentColor" class="btn-icon">
+          <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
+        </svg>
+        View on GitHub
+      </button>
+    </footer>
+
+    <!-- Social Links -->
+    <div class="social-footer">
+      <a href="https://buymeacoffee.com/gitguage" target="_blank" class="social-link" id="bmac-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="social-icon"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+        Buy me a coffee
+      </a>
+      <span class="social-divider">•</span>
+      <a href="https://www.linkedin.com/in/david-cilliers/" target="_blank" class="social-link" id="linkedin-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="social-icon"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        LinkedIn
+      </a>
+    </div>
+
+  </div><!-- /repo-view -->
+
+  <script src="popup.js"></script>
+</body>
+</html>
