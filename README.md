@@ -45,6 +45,20 @@ If GitGauge has helped you spot a fake repo or saved you time, consider supporti
 *   [Buy me a coffee](https://buymeacoffee.com/gitguage)
 *   [Connect on LinkedIn](https://www.linkedin.com/in/david-cilliers/)
 
+## What's next?
+
+To get this code online so everyone can see it:
+
+1. Go to [GitHub](https://github.com) and create a **New Repository** (for example `gitgauge-extension`). Leave it empty—do not add a README, `.gitignore`, or license from the template options.
+2. GitHub will show **Quick setup**. Find **…or push an existing repository from the command line**.
+3. Copy those commands, open a terminal in your GitGauge v1 folder, and run them. They will look something like:
+
+```bash
+git remote add origin https://github.com/your-username/gitgauge-extension.git
+git branch -M main
+git push -u origin main
+```
+
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
