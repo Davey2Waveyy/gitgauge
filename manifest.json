@@ -3,9 +3,8 @@
   "name": "GitGauge",
   "version": "1.0.0",
   "description": "Analyze GitHub repo authenticity instantly. Get a GitGauge score based on repo metrics plus a smart overview.",
-  "permissions": ["activeTab", "scripting", "tabs", "contextMenus", "storage"],
+  "permissions": ["activeTab", "scripting", "contextMenus", "storage"],
   "host_permissions": [
-    "https://github.com/*",
     "https://api.github.com/*"
   ],
   "background": {
@@ -17,12 +16,5 @@
   "action": {
     "default_popup": "popup.html",
     "default_title": "GitGauge – Repo Authenticity Analyzer"
-  },
-  "content_scripts": [
-    {
-      "matches": ["https://github.com/*/*"],
-      "js": ["content.js"],
-      "run_at": "document_idle"
-    }
-  ]
+  }
 }

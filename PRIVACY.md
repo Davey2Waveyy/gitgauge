@@ -39,10 +39,9 @@ GitGauge does **not** collect, transmit, or sell any personal data. All processi
 | --- | --- |
 | `activeTab` | Read the URL of the current GitHub tab when you click the toolbar icon, so the popup knows which repo to analyze. |
 | `scripting` | Inject the on-page overlay (`overlay.js`) when you right-click "Scan with GitGauge". |
-| `tabs` | Detect when the active tab is a GitHub page and open the repo URL when "View on GitHub" is clicked. |
 | `contextMenus` | Add the right-click "Scan with GitGauge" menu item on GitHub links. |
 | `storage` | Remember locally that you have completed the one-time onboarding flow. |
-| `host_permissions` for `https://github.com/*` and `https://api.github.com/*` | Read repository data from GitHub pages and the GitHub REST API. No other origins are accessed. |
+| `host_permissions` for `https://api.github.com/*` | Read repository data from the GitHub REST API. No other origins are accessed. |
 
 ## Remote code
 
