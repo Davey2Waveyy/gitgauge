@@ -15,6 +15,14 @@ GitGauge is a premium Google Chrome extension designed for developers, recruiter
 *   **Premium Dark Mode UI:** Built with an Apple-inspired "glassy" dark mode interface that seamlessly matches GitHub's native styling.
 *   **Zero Dependencies:** Powered entirely by the native GitHub REST API. No middle-men, no external scraping, zero tracking.
 
+## 🧠 How It Works: The Authenticity Score
+
+GitGauge uses a proprietary weighted algorithm to score repositories from 1.0 (Likely Fake) to 5.0 (Highly Authentic). We don't just look at the raw number of stars; we analyze the "pulse" of the repository:
+
+1.  **Fork-to-Star Ratio:** Real developers fork projects to use or contribute to them. A repository with 5,000 stars but only 5 forks is highly suspicious. GitGauge rewards healthy fork ratios (typically 10%–20%).
+2.  **Watcher Engagement:** Bots star repositories, but they rarely "Watch" them for notifications. We measure the subscriber-to-star ratio to identify genuine human interest.
+3.  **Issue Activity:** Massive open-source projects naturally attract bug reports and feature requests. A repo with 10,000 stars and zero open issues is a massive red flag.
+
 ## 🚀 Installation
 
 ### Option 1: Chrome Web Store (Recommended)
@@ -39,10 +47,9 @@ GitGauge requests the minimum permissions needed to do its job:
 | --- | --- |
 | `activeTab` | Read the current tab's URL when you click the toolbar icon. |
 | `scripting` | Inject the floating overlay when you right-click a GitHub link. |
-| `tabs` | Detect GitHub pages and open repos in a new tab. |
 | `contextMenus` | Add the "Scan with GitGauge" right-click menu. |
 | `storage` | Remember locally that you finished the onboarding tour. |
-| Host access to `github.com` and `api.github.com` | Read public repo stats. No other origins are touched. |
+| `host_permissions` | Access `api.github.com` to read public repo stats. No other origins are touched. |
 
 See [PRIVACY.md](./PRIVACY.md) for the full privacy policy.
 
