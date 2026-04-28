@@ -9,7 +9,7 @@ GitGauge is a premium Google Chrome extension designed for developers, recruiter
 
 ## ✨ Features
 
-*   **Authenticity Scoring:** Calculates a dynamic GitGauge Score (0.0 to 10.0) based on the ratio of stars, forks, watchers, and active issues.
+*   **Authenticity Scoring:** Calculates a dynamic GitGauge Score (0.0 to 5.0) based on the ratio of stars, forks, watchers, and active issues.
 *   **Smart Overviews:** Automatically extracts the most relevant paragraph from the repository's README or official description, skipping the boilerplate and badge walls.
 *   **Context Menu Integration:** Right-click any GitHub link anywhere on the web to scan the repository without ever having to open the page.
 *   **Premium Dark Mode UI:** Built with an Apple-inspired "glassy" dark mode interface that seamlessly matches GitHub's native styling.
