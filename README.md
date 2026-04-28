@@ -4,7 +4,7 @@
 
 GitGauge is a premium Google Chrome extension designed for developers, recruiters, and open-source enthusiasts. It instantly analyzes any GitHub repository to help you filter out the noise, spot fake or inflated projects, and get a clear, concise overview of what a repository actually does.
 
-[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Available_Now-blue?logo=google-chrome&style=for-the-badge)](#) *(Link coming soon!)*
+[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Available_Now-blue?logo=google-chrome&style=for-the-badge)](https://chromewebstore.google.com/detail/gitgauge/jehddnfjeplihfbegahjfpjcjoobehnn)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 ## ✨ Features
@@ -26,7 +26,7 @@ GitGauge uses a proprietary weighted algorithm to score repositories from 1.0 (L
 ## 🚀 Installation
 
 ### Option 1: Chrome Web Store (Recommended)
-1. Visit the [GitGauge Chrome Web Store page](#).
+1. Visit the [GitGauge Chrome Web Store page](https://chromewebstore.google.com/detail/gitgauge/jehddnfjeplihfbegahjfpjcjoobehnn).
 2. Click **Add to Chrome**.
 3. Pin the extension to your toolbar for easy access!
 
