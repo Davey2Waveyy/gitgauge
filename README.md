@@ -134,7 +134,7 @@ GitGauge respects your privacy.
 
 If GitGauge has helped you spot a fake repo or saved you time, consider supporting development:
 
-- [Buy me a coffee](https://buymeacoffee.com/gitgauge)
+- [Buy me a coffee](https://buymeacoffee.com/gitguage)
 - [Connect on LinkedIn](https://www.linkedin.com/in/david-cilliers/)
 
 ---
