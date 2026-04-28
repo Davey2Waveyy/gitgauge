@@ -14,6 +14,7 @@ GitGauge is a premium Google Chrome extension designed for developers, recruiter
 *   **Context Menu Integration:** Right-click any GitHub link anywhere on the web to scan the repository without ever having to open the page.
 *   **Premium Dark Mode UI:** Built with an Apple-inspired "glassy" dark mode interface that seamlessly matches GitHub's native styling.
 *   **Zero Dependencies:** Powered entirely by the native GitHub REST API. No middle-men, no external scraping, zero tracking.
+*   **Claude Code Skill:** Automatically scores any GitHub repo that appears in your AI conversations — same algorithm, works passively without typing a command.
 
 ## 🧠 How It Works: The Authenticity Score
 
@@ -38,6 +39,32 @@ GitGauge uses a proprietary weighted algorithm to score repositories from 1.0 (L
 2. Open Google Chrome and navigate to `chrome://extensions/`.
 3. Enable **Developer mode** in the top right corner.
 4. Click **Load unpacked** and select the cloned `gitgauge` folder.
+
+## 🤖 Claude Code Skill
+
+GitGauge includes a companion skill for [Claude Code](https://claude.ai/code). Once installed, Claude automatically scores any GitHub repo URL that appears in your conversation — before engaging with it.
+
+```
+You: "Can you review this library? https://github.com/someuser/somerepo"
+Claude: GitGauge: 🟠 1.9/5.0 — Suspicious
+        ⚠️ Low engagement relative to star count...
+        [then proceeds with your request]
+```
+
+**Install:**
+
+1. Create the skills directory if it doesn't exist:
+   ```bash
+   mkdir -p ~/.claude/skills/gitgauge/scripts
+   ```
+2. Copy the skill files from this repo:
+   ```bash
+   cp skill/SKILL.md ~/.claude/skills/gitgauge/SKILL.md
+   cp skill/scripts/score.py ~/.claude/skills/gitgauge/scripts/score.py
+   ```
+3. That's it — Claude will auto-score GitHub repos in any conversation.
+
+Run `/gitgauge owner/repo` for a full breakdown with sub-scores and flags.
 
 ## 🛂 Permissions
 
